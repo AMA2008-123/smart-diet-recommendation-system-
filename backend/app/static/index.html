@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Diet Recommendation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Personalized daily meal guide</p>
+        <h1>Find a diet plan that fits your body and your goal</h1>
+        <p class="hero-text">
+          Enter a few details and get a simple food plan with daily calories, meal targets,
+          recommended foods, and easy recipe ideas you can actually use.
+        </p>
+        <div class="hero-tags">
+          <span>Daily calorie goal</span>
+          <span>Meal ideas</span>
+          <span>Easy recipes</span>
+          <span>Healthy food picks</span>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="mini-card">
+          <span class="mini-label">What you get</span>
+          <strong>Calories, macros, foods, and recipes in one place</strong>
+        </div>
+        <div class="mini-card">
+          <span class="mini-label">Good for</span>
+          <strong>Weight loss, maintenance, or muscle gain</strong>
+        </div>
+        <div class="mini-card">
+          <span class="mini-label">Made simple</span>
+          <strong>Clear results without technical details</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid-layout">
+      <article class="panel form-panel">
+        <div class="panel-heading">
+          <p class="section-kicker">Your details</p>
+          <h2>Create your plan</h2>
+        </div>
+        <form id="diet-form" class="diet-form">
+          <label>
+            <span>Age</span>
+            <input type="number" name="age" min="12" max="90" placeholder="e.g. 24" required>
+          </label>
+          <label>
+            <span>Weight (kg)</span>
+            <input type="number" name="weight" min="25" max="250" step="0.1" placeholder="e.g. 68" required>
+          </label>
+          <label>
+            <span>Height (cm)</span>
+            <input type="number" name="height" min="120" max="230" step="0.1" placeholder="e.g. 172" required>
+          </label>
+          <label>
+            <span>Fitness goal</span>
+            <select name="fitness_goal" required>
+              <option value="weight_loss">Weight Loss</option>
+              <option value="maintenance" selected>Maintenance</option>
+              <option value="muscle_gain">Muscle Gain</option>
+            </select>
+          </label>
+          <label>
+            <span>Activity level</span>
+            <select name="activity_level" required>
+              <option value="sedentary">Sedentary</option>
+              <option value="light">Light</option>
+              <option value="moderate" selected>Moderate</option>
+              <option value="active">Active</option>
+              <option value="very_active">Very Active</option>
+            </select>
+          </label>
+          <label>
+            <span>Dietary preference</span>
+            <input type="text" name="dietary_preferences" placeholder="vegetarian, vegan, high protein">
+          </label>
+          <button type="submit" id="submit-btn">Show Recommendation</button>
+        </form>
+        <p class="helper-text">Fill in your details to get a cleaner daily plan with foods and recipes.</p>
+      </article>
+
+      <article class="panel result-panel">
+        <div class="panel-heading">
+          <p class="section-kicker">Your results</p>
+          <h2>Your personal diet plan</h2>
+        </div>
+        <div id="status-box" class="status-box">Fill the form and generate your personal diet plan.</div>
+        <div id="results" class="results hidden">
+          <section class="summary-grid" id="summary-grid"></section>
+
+          <section class="macro-section">
+            <div class="subheading">
+              <h3>Daily nutrition targets</h3>
+              <p>Your recommended daily split for protein, carbs, and fats.</p>
+            </div>
+            <div id="macro-bars" class="macro-bars"></div>
+          </section>
+
+          <section class="meal-section">
+            <div class="subheading">
+              <h3>Suggested meal timing</h3>
+              <p>A simple guide for how to spread your intake through the day.</p>
+            </div>
+            <div id="meal-plan" class="card-grid"></div>
+          </section>
+
+          <section class="food-section">
+            <div class="subheading">
+              <h3>Recommended foods</h3>
+              <p>Good food options that fit your goal and daily plan.</p>
+            </div>
+            <div id="food-cards" class="card-grid"></div>
+          </section>
+
+          <section class="recipe-section">
+            <div class="subheading">
+              <h3>Easy recipes to try</h3>
+              <p>Each recipe includes ingredients and quick steps so it is easy to follow.</p>
+            </div>
+            <div id="recipe-cards" class="card-grid"></div>
+          </section>
+
+          <section class="tips-section">
+            <div class="subheading">
+              <h3>Helpful tips</h3>
+              <p>Simple habits to support your selected goal.</p>
+            </div>
+            <div id="tips-list" class="tips-list"></div>
+          </section>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
